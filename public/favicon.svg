@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- The "l" and its two rings from the Calc logo (src/assets/logo-dark.svg), on the app's dark background. -->
+<rect width="64" height="64" rx="12" fill="#201E1F"/>
+<svg x="10" y="10" width="44" height="44" viewBox="38.86 0.98 27.98 27.98" fill="none" overflow="visible">
+<defs>
+<clipPath id="ring-a"><path d="M49.4722 8.03293C49.4722 9.59506 48.2148 10.8614 46.6638 10.8614C45.1128 10.8614 43.8554 9.59506 43.8554 8.03293C43.8554 6.47079 45.1128 5.20443 46.6638 5.20443C48.2148 5.20443 49.4722 6.47079 49.4722 8.03293Z"/></clipPath>
+<clipPath id="ring-b"><path d="M61.829 23.8725C61.829 25.4346 60.5716 26.701 59.0206 26.701C57.4696 26.701 56.2123 25.4346 56.2123 23.8725C56.2123 22.3104 57.4696 21.044 59.0206 21.044C60.5716 21.044 61.829 22.3104 61.829 23.8725Z"/></clipPath>
+</defs>
+<!-- Tilted 12 degrees clockwise around its own middle. -->
+<g transform="rotate(12 52.85 14.97)">
+<path d="M50.0676 2.78776V0.977526H59.6655L53.7342 27.1536H57.1492V28.9638H50.0676V27.1536H52.9074V2.78776H50.0676Z" fill="#D0FF00"/>
+<!-- A 3px stroke clipped to its own circle leaves the logo's 1.5px ring. -->
+<path d="M49.4722 8.03293C49.4722 9.59506 48.2148 10.8614 46.6638 10.8614C45.1128 10.8614 43.8554 9.59506 43.8554 8.03293C43.8554 6.47079 45.1128 5.20443 46.6638 5.20443C48.2148 5.20443 49.4722 6.47079 49.4722 8.03293Z" stroke="#D0FF00" stroke-width="3" clip-path="url(#ring-a)"/>
+<path d="M61.829 23.8725C61.829 25.4346 60.5716 26.701 59.0206 26.701C57.4696 26.701 56.2123 25.4346 56.2123 23.8725C56.2123 22.3104 57.4696 21.044 59.0206 21.044C60.5716 21.044 61.829 22.3104 61.829 23.8725Z" stroke="#D0FF00" stroke-width="3" clip-path="url(#ring-b)"/>
+</g>
+</svg>
+</svg>

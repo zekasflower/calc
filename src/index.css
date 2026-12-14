@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/* Dark mode follows the `dark` class that useTheme puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Every value below is read from the DeCalc Figma file (Design page). */
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-credit: 'Chokokutai', serif;
+  --font-field: 'Poppins Field', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette */
+  --color-ink: #201e1f;
+  --color-cream: #f5f0e9;
+  --color-bone: #f3f5e9;
+  --color-lime: #d0ff00;
+  --color-ink-line: #333233;
+  --color-ink-faint: #666465;
+  --color-ink-soft: #807d7e;
+  --color-cream-line: #e5dce2;
+  --color-cream-faint: #b2abaf;
+  --color-cream-soft: #80787c;
+
+  /* Text sizes */
+  --text-credit: 1rem;
+  --text-credit--line-height: 1.5rem;
+  --text-label: 1.25rem;
+  --text-label--line-height: 1.75rem;
+  --text-step: 2rem;
+  --text-step--line-height: 2.25rem;
+  --text-base-sm: 2.5rem;
+  --text-base-sm--line-height: 3rem;
+  --text-base-lg: 5rem;
+  --text-base-lg--line-height: 5rem;
+}
+
+/*
+  Poppins Medium again, for the big number fields only. A text cursor is as
+  tall as its font says a line is, and Poppins says 1.4x the text size. Here
+  it says 1.1x, split so the letters stay exactly where they were.
+*/
+@font-face {
+  font-family: 'Poppins Field';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2') format('woff2');
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+/* What each color is for. Light values first, dark ones under `.dark`. */
+:root {
+  --page: var(--color-cream);
+  --text: var(--color-ink);
+  --line: var(--color-cream-line); /* Page 1 underline, Page 2 divider */
+  --frame: var(--color-cream-faint); /* stepper and chips outline */
+  --hint: var(--color-cream-faint); /* "Base number" */
+  --ghost: var(--color-cream-faint); /* "Input", "Output" */
+  --soft: var(--color-cream-soft); /* credit, theme switch */
+  --accent: var(--color-ink); /* buttons, selected chip, result, logo */
+  --on-accent: var(--color-cream); /* no lime on light */
+}
+
+.dark {
+  --page: var(--color-ink);
+  --text: var(--color-bone);
+  --line: var(--color-ink-line);
+  --frame: var(--color-ink-soft);
+  --hint: var(--color-ink-faint);
+  --ghost: var(--color-ink-soft);
+  --soft: var(--color-ink-soft);
+  --accent: var(--color-lime);
+  --on-accent: var(--color-ink);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-text: var(--text);
+  --color-line: var(--line);
+  --color-frame: var(--frame);
+  --color-hint: var(--hint);
+  --color-ghost: var(--ghost);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+html {
+  @apply bg-page text-text font-sans antialiased;
+}
+
+/* Every button eases its colors and dips a little when pressed. */
+button {
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    opacity 0.2s,
+    transform 0.15s;
+}
+
+button:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Selected text gets a faint wash of the accent: lime on dark, ink on light. */
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+}
