@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { useLocalStorage } from '@vueuse/core'
 
 export const operations = ['×', '÷', '+', '−']
 
@@ -36,8 +37,11 @@ export function typedNumber(event) {
  * then just type the next number. Example: base 16, ×, 1.5 gives 24.
  */
 export function useCalc() {
-  const base = ref(null)
-  const operation = ref('×')
+  // The base and the operation are remembered for the next visit.
+  const base = useLocalStorage('calc-base', '')
+  const operation = useLocalStorage('calc-operation', '×')
+  if (!Number.isFinite(Number(base.value))) base.value = ''
+  if (!operations.includes(operation.value)) operation.value = '×'
   const input = ref(null)
 
   const output = computed(() => {
